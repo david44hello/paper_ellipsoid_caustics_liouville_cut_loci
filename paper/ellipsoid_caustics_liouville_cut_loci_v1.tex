@@ -1,0 +1,1012 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Sinclair's (2003) Four-Cusp Ellipsoid Caustic Prediction and Both Sinclair--Tanaka (2006) Liouville Sphere Conjectures Hold},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[Sinclair's prediction and Sinclair--Tanaka conjectures]{Sinclair's (2003) Four-Cusp Ellipsoid Caustic Prediction and Both Sinclair--Tanaka (2006) Liouville Sphere Conjectures Hold}
+\author{Dave Goel}
+\subjclass[2020]{Primary 53C22; Secondary 53A05, 37J35}
+\keywords{conjugate locus, caustic, ellipsoid, Jacobi's last geometric statement, Liouville sphere, cut locus}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25770156}{December 29, 2026, 22:20 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/VDXWS.CTBBX}{mathpreprints.org/VDXWS.CTBBX}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+The $n$th conjugate locus of a nonumbilic point on an ellipsoid in
+Euclidean three-space has exactly four ordinary cusps for each $n\ge1$.
+They arise in the four principal directions and lie tangentially on the
+curvature lines through the starting point for even $n$ and through its
+antipode for odd $n$, as predicted by Sinclair (2003); at an umbilic
+each conjugate locus reduces to a single point. The proof expresses the
+angular derivative of every conjugate time as a positive multiple of the
+angular derivative of the Joachimsthal integral, with multiplier
+proportional to the integral of a squared Jacobi field against Gaussian
+curvature. We also prove the two conjectures of Sinclair and Tanaka
+(2006) in their model of real analytic Liouville spheres with exactly
+six critical points of Gaussian curvature, without assuming
+nondegeneracy of those critical points. In positive curvature, away from
+the four branch points, every conjugate order has four ordinary cusps
+and the cut locus is a single topological arc, whereas from a branch
+point each conjugate locus and the cut locus reduce to a single point.
+Without any sign restriction on the Gaussian curvature, the cut locus of
+every point is a closed subarc of a coordinate line, possibly a single
+point. Throughout we count cusps as singular parameters on the
+parametrized locus.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/VDXWS.CTBBX}{mathpreprints.org/VDXWS.CTBBX} and \href{https://github.com/david44hello/paper_ellipsoid_caustics_liouville_cut_loci/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-29, 22:20 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25770156}{doi:10.5281/zenodo.25770156} (latest \href{https://doi.org/10.5281/zenodo.25770155}{25770155}) \textperiodcentered{} \href{https://github.com/david44hello/paper_ellipsoid_caustics_liouville_cut_loci/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_ellipsoid_caustics_liouville_cut_loci/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+Send unit-speed geodesics in all directions from a point $p$ on a
+positively curved closed surface. Along each geodesic mark the $n$th
+positive time at which the variation field from turning the initial
+direction vanishes. The marked endpoints trace the $n$th conjugate
+locus, or $n$th caustic. Its singularities record stationary values of
+the marked time. Throughout we count cusps as singular parameters on
+this parametrized locus, without assuming distinct image points or
+excluding self-intersections.
+
+Jacobi's last geometric statement concerns four cusps of the first
+caustic of a nonumbilic point on an ellipsoid. Itoh and Kiyohara
+\cite{IK} proved this first-locus assertion for general points of
+triaxial ellipsoids and described the cut locus; their higher-dimensional
+work \cite{IK19} addresses the first $d-1$ conjugate loci in dimension
+$d$, which for surfaces covers only the first order. On numerical
+evidence, Sinclair \cite{Sinclair} predicted the exact four-cusp count
+for every order $n\ge1$ on ellipsoids, together with tangency to the
+curvature lines through $p$ for even $n$ and through $-p$ for odd $n$.
+We prove Sinclair's prediction in full in Theorem~\ref{thm:sinclair},
+including ellipsoids of revolution, the alternating choice of curvature
+lines, and the collapse to a single point at umbilics. The key is a
+scalar identity (Lemma~\ref{lem:variation}) for any surface carrying a
+quadratic first integral; it converts a signed integral of a cubed
+Jacobi field into a weighted integral of its square, surviving
+arbitrarily many interior zeros.
+
+The higher-order geodesic problem also parallels the planar billiard
+analogue of reflected caustics in ellipses raised by Bor, Spivakovsky,
+and Tabachnikov \cite{BST}, studied at the first reflection by Uskova
+\cite{Uskova} (who notes the higher geodesic orders as open), and
+recently resolved for planar reflected rays by Kang \cite{Kang26}.
+Comparing the reflected-ray variation formula suggested the weighted
+angular variation calculation developed here, though our geodesic proofs
+are completely self-contained, rely only on standard Riemannian
+geometry, and do not depend on any planar billiard theorem or
+computation.
+
+For Liouville spheres, Itoh and Kiyohara
+\cite[Theorems~5.1 and~8.1]{IK11} obtained cut-locus and first conjugate
+locus theorems under additional differential inequalities on a defining
+function. Sinclair and Tanaka \cite{ST} conjectured in their real
+analytic Liouville sphere model that having exactly six critical points
+of Gaussian curvature should suffice in positive curvature. In
+Theorem~\ref{thm:six} we derive the required curvature-derivative signs
+directly from that six-point count, without assuming nondegeneracy of
+the critical points: away from the four branch points every positive
+conjugate order has exactly four ordinary cusps and the cut locus is a
+single topological arc, while from any branch point each conjugate locus
+and the cut locus reduce to a single point. We also give an explicit
+example (Remark~\ref{rem:ik11}) satisfying these hypotheses while
+violating the sufficient condition \cite[(8.1)]{IK11}. Their second
+conjecture predicts that, with exactly six critical points of Gaussian
+curvature, the cut locus remains a coordinate-curve subarc even when
+Gaussian curvature changes sign. In Theorem~\ref{thm:arc} we prove that
+the cut locus of every point is a closed subarc of a coordinate curve
+(possibly a single point), by combining a sign-free analysis of finite
+first conjugate times with equal-time pairs of geodesics near a
+minimizing cusp.
+
+\section*{Idea of the proof}
+All three theorems rest on a single angular variation identity
+(Section~\ref{sec:variation}). Along a unit-speed geodesic
+$\gamma(t,\theta)$ with parallel frame $(V,N)$ and scalar Jacobi field
+$y$, differentiating the Jacobi equation in the launch angle $\theta$
+gives $y'(T_n)^2\partial_\theta T_n = -\int_0^{T_n} K_N y^3\,dt$ at any
+finite $n$th conjugate time $T_n$. When the surface carries a quadratic
+first integral $F = Q(V,V)$ with off-diagonal component $B = Q(V,N)$,
+polarizing the Killing tensor equation yields
+$\partial_\theta F = 2(By' - B'y)$. Whenever a continuous weight $w$,
+locally absolutely continuous away from finitely many points, solves
+the transport equation $Bw' + 4B'w = K_N$, integrating $(Bwy^3)'$
+cancels all internal transitions across intermediate zeros of $y$ and
+yields
+\[
+ y'(T_n)^2\partial_\theta T_n
+ = \frac{3}{2}\,\partial_\theta F \int_0^{T_n} w y^2\,dt.
+\]
+For a fixed order $n$ for which $T_n(\theta)$ is finite in every
+direction, if $Q_p$ has distinct eigenvalues and
+$\int_0^{T_n} w y^2\,dt$ stays of one strict sign and varies
+continuously in $\theta$, then the simple zeros of $\partial_\theta T_n$
+match the four simple zeros of $\partial_\theta F$, producing exactly
+four ordinary cusps at that order.
+
+On an ellipsoid $x\cdot Ax = 1$ (Section~\ref{sec:ellipsoid}), the
+inverse tangential compression operator $L = A^{-1} - xx^{\mathsf T}$
+defines the Joachimsthal integral $F = N\cdot LN > 0$ up to a constant
+factor and immediately yields the everywhere-positive weight $w = K/F$.
+Along a principal launch geodesic, $B(t) = B'(0)y(t)$: if $B'(0)=0$ the
+geodesic remains in a central principal plane section containing both
+$p$ and $-p$, while if $B'(0)\ne0$ the sign of $B'(T_n)$ is $(-1)^n$
+times its initial sign and the distinguishing component of $N$ never
+vanishes, placing the $n$th cusp tangentially on the curvature line
+through $(-1)^n p$.
+
+On a real analytic Liouville sphere with lifted metric
+$(X(u)-Y(v))(du^2+dv^2)$ and six critical points of $K$
+(Section~\ref{sec:liouville}), the six nonbranch grid points exhaust all
+critical points, forcing a nonzero linear derivative of $K$ in the
+branch charts ($k_x(0,0)=k_z(0,0)\ne0$). In positive curvature,
+expressing $K = k(x,z)$ via divided differences of the analytic
+function $P$ (equal to $X'^2$ on $[0,A]$ and $-Y'^2$ on $[-C,0]$)
+yields the cooperative Euler--Poisson--Darboux equation
+$(x-z)k_{xz} = 2(k_x - k_z)$. This propagates strict signs across the
+$(x,z)$ rectangle except possibly at the two corners $(A,0)$ and
+$(0,-C)$ (which a geodesic meets only finitely often on each compact
+time interval) and yields a direction-dependent weight $w_f$ with a
+single-sign integral $\int_0^{T_n} w_F y^2\,dt$ for every conjugate
+order. When curvature may change sign, one separated coordinate still
+remains monotone and a raw $(u,v)$ propagation keeps the signs of $K_u$
+and $K_v$. For generic sources, after swapping coordinates if needed,
+anchored weights (with an explicit nonzero endpoint term on asymmetric
+wells) restrict finite local minima of the first conjugate time $T_1$
+to at most two opposite coordinate directions. A topological
+shortest-pair argument on the direction circle shows that the cut locus
+is a single arc with endpoints at the cut points in those two
+directions; near a minimizing cusp, symmetric half-period pairs meet on
+$v = b - v_0$ at equal arclength and are shown to minimize by a local
+sign-change count. Real analyticity propagates this local segment to
+the whole cut arc, and joint continuity of the cut time passes the
+coordinate-subarc conclusion to all exceptional sources, allowing a
+single point.
+
+\section{Angular variation of conjugate times}\label{sec:variation}
+
+Let $p$ be a point on an oriented smooth Riemannian surface, and write
+$\gamma(t,\theta)$ for the unit-speed geodesic starting at $p$ at angle
+$\theta$ in an oriented orthonormal frame. Write $V=\partial_t\gamma$
+and let $N$ be its positive quarter turn in the tangent plane. Both
+are parallel along the geodesic. Primes denote arclength derivatives.
+By the Jacobi equation the variation field is $\partial_\theta\gamma=yN$,
+where
+\begin{equation}\label{eq:scalar}
+ y''+Ky=0,\qquad y(0)=0,\qquad y'(0)=1,
+ \qquad K=K(\gamma(t,\theta))
+\end{equation}
+and $K$ denotes Gaussian curvature. Indeed the tangential component
+has second derivative zero and zero initial data. The positive zeros
+$T_n(\theta)$ of $y$ in increasing order are the conjugate times.
+Each exists on a compact surface of positive curvature by Sturm comparison
+with the positive minimum of $K$. Wherever defined, each is smooth
+in the initial data. The zeros are simple by uniqueness, so this follows
+from the implicit function theorem and compactness of the time interval
+up to a little beyond the zero.
+
+Let $Q$ be a smooth symmetric covariant two-tensor whose quadratic
+form is constant along geodesics. Put
+\[
+ F=Q(V,V),\qquad B=Q(V,N),\qquad K_N=dK(N).
+\]
+In particular $F=F(\theta)$ along our family, with $p$ fixed.
+We use the same notation for $Q$ and the associated self-adjoint
+endomorphism.
+
+\begin{lemma}\label{lem:variation}
+Fix $T=T_n(\theta)$. Then
+\begin{align}
+ y'(T)^2\partial_\theta T_n
+     &=-\int_0^T K_N y^3\,dt, \label{eq:angle}\\
+ \partial_\theta F&=2(By'-B'y). \label{eq:wronskian}
+\end{align}
+Suppose there is a continuous function $w$ on $[0,T]$, locally
+absolutely continuous away from finitely many points, satisfying
+\begin{equation}\label{eq:weight}
+ Bw'+4B'w=K_N
+\end{equation}
+almost everywhere there. Then
+\begin{equation}\label{eq:sign}
+ y'(T)^2\partial_\theta T_n
+ =\frac{3}{2}\,\partial_\theta F\int_0^T w y^2\,dt .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The field $z=\partial_\theta y$ at fixed $t$ satisfies
+$z''+Kz=-K_N y^2$, with $z(0)=z'(0)=0$.
+Thus $(yz'-y'z)'=-K_Ny^3$. Integration and the identity
+$z(T)=-y'(T)\partial_\theta T_n$ give \eqref{eq:angle}.
+Polarizing $(\nabla_X Q)(X,X)=0$ in $X$ gives
+$(\nabla_N Q)(V,V)=-2(\nabla_V Q)(V,N)=-2B'$.
+Now differentiate $F$ at fixed $t$ and use
+$\nabla_\theta V=\nabla_t(yN)=y'N$ to obtain \eqref{eq:wronskian}.
+Equations \eqref{eq:wronskian} and \eqref{eq:weight} give
+\[
+ \frac32 (\partial_\theta F) w y^2
+ = (B w y^3)' - K_N y^3 .
+\]
+Integrate on the regular subintervals and take one-sided limits.
+Continuity cancels the internal boundary terms and $y$ vanishes
+at both endpoints. This proves \eqref{eq:sign}.
+\end{proof}
+
+For clarity, here is the implication for cusps. Suppose for each
+$\theta$ a weight is available for which $\int_0^{T_n}wy^2\,dt$ is
+nonzero and varies continuously with $\theta$. If $Q_p$ has distinct
+eigenvalues, then $\partial_\theta F$ has precisely four simple zeros
+at the two oriented pairs of eigenvectors. By \eqref{eq:sign} these are
+precisely the simple zeros of $\partial_\theta T_n$. If $Q_p$ is
+scalar, then $T_n$ is constant. In either case the parametrized
+conjugate locus $c_n(\theta)=\gamma(T_n(\theta),\theta)$ satisfies
+\[
+ \partial_\theta c_n=(\partial_\theta T_n)V(T_n,\theta).
+\]
+At a simple zero of $\partial_\theta T_n$, its second and third
+derivatives in normal coordinates are
+\[
+ (\partial_\theta^2 T_n)V,\qquad
+ (\partial_\theta^3 T_n)V+2(\partial_\theta^2 T_n)y'(T_n)N .
+\]
+These vectors are independent, the ordinary semicubical cusp criterion.
+Thus the count is on the parametrization, and no condition on intersections
+of distinct branches is needed. In the scalar case $c_n$ is constant.
+
+One more consequence of \eqref{eq:wronskian} will locate the cusps.
+If the initial direction is an eigenvector, then
+\begin{equation}\label{eq:B}
+ B(t)=B'(0)y(t).
+\end{equation}
+Indeed $B/y$ is constant between zeros of $y$, and these constants
+agree across each simple zero by differentiability.
+
+\section{All caustics on an ellipsoid}\label{sec:ellipsoid}
+
+Let $D$ be a positive definite symmetric matrix in dimension three,
+$A=D^{-1}$, and
+\[
+ E=\{x\in\mathbb R^3:x\cdot Ax=1\}.
+\]
+Take the induced Riemannian metric. We include ellipsoids of revolution.
+A principal plane section used as a curvature line is continued across
+any umbilics along that same section.
+
+\begin{theorem}[Sinclair's prediction]\label{thm:sinclair}
+For every nonumbilic $p\in E$ and every $n\ge1$, the parametrized
+$n$th conjugate locus of $p$ has precisely four singular parameters.
+All four are ordinary cusps, arising in the four oriented principal
+directions at $p$. At each cusp the locus is tangent to the curvature line through
+$(-1)^n p$ whose tangent there is parallel to the initial velocity
+at $p$. At an umbilic each conjugate locus is a single point.
+\end{theorem}
+
+\subsection{An exact formula for the conjugate times}
+Put $H=|Ax|$, $U=Ax/H$, and $L=D-xx^{\mathsf T}$, so that $U$ is the
+outward unit normal. The operator $L$ annihilates $U$ and is positive
+definite on the tangent plane. Indeed $LAZ=Z$ for every tangent
+vector $Z$, and $L$ there is the inverse of the tangential compression
+of $A$. The second fundamental form with the positive convention is
+$(Z,W)\mapsto (AZ\cdot W)/H$. Thus $L$ has the principal directions as
+eigendirections. In an orthonormal tangent frame completed by $U$,
+expanding $\det D=\det(L+xx^{\mathsf T})$ gives
+$\det D=(U\cdot x)^2\det(L|_{T_xE})$.
+Since $U\cdot x=1/H$, the Gauss equation yields
+\begin{equation}\label{eq:ellcurv}
+ K=\frac{1}{H^2\det(L|_{T_xE})}=\frac{\det A}{H^4}.
+\end{equation}
+
+Let $R$ be the positive quarter turn of the tangent plane. Take
+$Q(Z,W)=RZ\cdot L RW$. In the frame of Section~\ref{sec:variation},
+\[
+ F=N\cdot LN,\qquad B=-V\cdot LN,\qquad
+ Q(Z,W)=(\det D)H^2 AZ\cdot W .
+\]
+The last identity is the two-dimensional adjugate formula.
+In ambient space, $V'$ and $N'$ are normal while
+$L'=-Vx^{\mathsf T}-xV^{\mathsf T}$. It follows at once that
+\[
+ F'=0,\qquad B'=x\cdot N .
+\]
+This proves the conservation of the quadratic form, the Joachimsthal
+integral up to a constant factor. Also $LAU=U-Hx$.
+Taking the product with $N$, using $dH(Z)=AU\cdot Z$, gives
+$F H_N-B H'=-H B'$, where $H_N=dH(N)$.
+Consequently \eqref{eq:ellcurv} gives
+\[
+ B K'+4B'K= F K_N.
+\]
+The weight $w=K/F$ in Lemma~\ref{lem:variation} is positive everywhere.
+In particular
+\begin{equation}\label{eq:ellvariation}
+ \partial_\theta T_n=
+ \frac{3\,\partial_\theta F}{2F\,y'(T_n)^2}
+ \int_0^{T_n} K y^2\,dt .
+\end{equation}
+The last integral also equals $\int_0^{T_n}(y')^2\,dt$ by
+\eqref{eq:scalar}. The cusp count, ordinariness and umbilic statement
+now follow from Section~\ref{sec:variation}. No choice of curvature
+coordinates was needed along the geodesic.
+
+\subsection{Which curvature line contains the cusp?}
+Fix an initial principal direction. Write $\lambda=F$, fixed along
+this geodesic. At $t=0$ and at each $t=T_n$ we have $B=0$ by
+\eqref{eq:B}. At such times $LN=\lambda N$, or equivalently
+\begin{equation}\label{eq:turn}
+ (D-\lambda I)N=(x\cdot N)x=B'x.
+\end{equation}
+If $B'(0)=0$, \eqref{eq:B} yields $B\equiv0$. Thus $x\cdot N=0$
+and $N$ is an eigenvector of $D$ along the geodesic. Its ambient
+derivative is normal, and $N'\cdot U=-N\cdot AV/H=0$ since $V,N$
+diagonalize the second fundamental form. Hence $N$ is constant.
+The geodesic stays on the plane section perpendicular to $N$
+through the origin, a curvature line containing both $p$ and $-p$.
+This also treats the meridional directions on an ellipsoid of revolution.
+
+Suppose now $B'(0)\ne0$. By \eqref{eq:B}, the sign of $B'$ at $T_n$
+is $(-1)^n$ times its sign at zero. Write the eigenvalues of $D$
+as $d_1\le d_2\le d_3$, using orthonormal coordinates in this basis.
+We first exclude $\lambda=d_i$ for any $i$. Otherwise \eqref{eq:turn}
+at $p$ makes $p$ orthogonal to the corresponding eigenspace.
+That eigenspace would be tangent at $p$ and consist of
+$\lambda$-eigenvectors of $L$. Since $p$ is nonumbilic, $N(0)$
+would span it, contradicting $p\cdot N(0)\ne0$.
+
+The positive eigenvalues of $L$ lie in $[d_1,d_3]$ by the inverse
+compression formula above. For our $\lambda$, the locus where $L$
+has eigenvalue $\lambda$ is the curve on $E$ defined by
+\begin{equation}\label{eq:confocal}
+ x\cdot(D-\lambda I)^{-1}x=1.
+\end{equation}
+Indeed the equation says exactly that $(D-\lambda I)^{-1}x$ is
+a $\lambda$-eigenvector of $L$, and conversely the eigenvalue equation
+implies \eqref{eq:confocal}. This vector is tangent to $E$ and normal
+to the curve within $E$. The curve is therefore regular and its
+tangent follows the other principal direction. Subtracting $x\cdot
+D^{-1}x=1$ and dividing by $\lambda$ gives
+\[
+ \sum_{i=1}^3\frac{x_i^2}{d_i(d_i-\lambda)}=0.
+\]
+If $d_2<\lambda<d_3$, the two connected components are distinguished
+by the sign of $x_3$. If $d_1<\lambda<d_2$, they are distinguished
+by the sign of $x_1$. Indeed the equation describes a double cone,
+each half intersecting $E$ in one circle up to diffeomorphism,
+as seen by radial projection. At $p$ its tangent direction is $V(0)$.
+
+It remains to track the component. In the upper interval $N_3$ never
+vanishes since $\lambda=N\cdot DN-(x\cdot N)^2>d_2$. In the lower
+interval $N_1$ never vanishes either. If $N_1=0$, tangency gives
+$x\cdot D^{-1}N=0$, whence
+\[
+ (x\cdot N)^2
+ =\big((D^{-1/2}x)\cdot (D^{1/2}-d_2D^{-1/2})N\big)^2
+ \le \sum_{i=2}^3 \frac{(d_i-d_2)^2}{d_i}N_i^2
+ \le N\cdot DN-d_2 .
+\]
+This would force $\lambda\ge d_2$. Thus in either interval the
+distinguishing index $j$ has $N_j$ of constant sign throughout.
+Equation \eqref{eq:turn} gives $x_j=(d_j-\lambda)N_j/B'$ at each
+conjugate time and initially. The sign therefore alternates exactly
+as claimed. In both the plane and confocal cases, $V(T_n)$ is
+tangent to the indicated curvature line. By the second derivative
+formula of Section~\ref{sec:variation}, this is also the cusp tangent.
+This completes the proof of Theorem~\ref{thm:sinclair}.
+
+\section{The six critical points condition on a Liouville sphere}
+\label{sec:liouville}
+We use the model of Sinclair and Tanaka \cite[\S2.2]{ST}.
+Take the rectangular torus with periods $2a,2b$ and coordinates $u,v$,
+and identify $(u,v)$ with $(-u,-v)$. The quotient is a sphere, with
+complex chart $(u+iv)^2$ in coordinates centered at each of the four
+branch points. The lifted metric is
+\[
+ g=(X(u)-Y(v))(du^2+dv^2).
+\]
+Here $X,-Y$ are even real analytic functions of periods $a,b$ respectively,
+positive except at the multiples of their periods, where they vanish
+quadratically. At zero, $Y(v)=X(iv)$ as analytic germs. Thus the
+quotient metric is regular at the branch points. For instance,
+$(X(u)-Y(v))/(u^2+v^2)$ is an analytic function of $u^2-v^2$ and
+$u^2v^2$ with positive constant term, by the divided difference of
+the power series for $X$ in $u^2$.
+By a coordinate curve we mean the image of a constant-$u$ or
+constant-$v$ circle under the quotient, including those through
+the branch points. We count distinct critical points of curvature
+without assuming nondegeneracy.
+
+\begin{theorem}\label{thm:six}
+Suppose the Gaussian curvature is positive and has exactly six
+critical points on this sphere. From any point other than a branch point,
+each positive conjugate order has precisely four singular parameters,
+all ordinary cusps. They occur in the coordinate directions.
+The cut locus is a single topological arc. From a branch point every
+conjugate locus is a point and the cut locus is a point.
+\end{theorem}
+
+\begin{theorem}\label{thm:arc}
+Suppose the Gaussian curvature has exactly six critical points,
+with no restriction on its sign. The cut locus of each point is a
+closed subarc of a coordinate curve, allowing a single point.
+\end{theorem}
+
+These are the conclusions conjectured by Sinclair and Tanaka
+\cite[abstract]{ST} in their analytic model, with the positive
+curvature cusp count extended to all orders away from the four branch
+points (and with the collapse to a single point at each branch point
+made explicit).
+
+\subsection{Propagation of signs}
+Put $x=X(u)$, $z=Y(v)$ and $d=x-z$. Off the branch points
+\begin{equation}\label{eq:confcurv}
+ K=\frac{X'^2+Y'^2}{2d^3}-\frac{X''-Y''}{2d^2}.
+\end{equation}
+Evenness and periodicity make $X'=X'''=0$ at multiples of $a/2$,
+and similarly for $Y$ at multiples of $b/2$. The grid has sixteen
+points on the torus. The twelve away from the branches give six
+critical points of $K$ on the sphere, exhausting the count.
+
+For now assume $K>0$. If $X'=0$ with $X>0$, evaluation at $v=0$ gives
+$X''<Y''(0)<0$. Consequently $X$ has just one maximum per period,
+at $a/2$, and no other critical point between zeros. Likewise $Y$
+has just one minimum between zeros, at $b/2$, and it is nondegenerate.
+Write $A=\max X$ and $-C=\min Y$.
+
+Define $P(x)=X'^2$ on $[0,A]$ and $P(z)=-Y'^2$ on $[-C,0]$.
+These expressions are single valued and analytic through the endpoints
+by evenness about the nondegenerate extrema. They agree as germs at
+zero by $Y(v)=X(iv)$. We can now regard $K$ as a function $k(x,z)$
+on the whole rectangle. Twice integrating by parts gives
+\begin{align}
+ k(x,z)&=\frac{2(P(x)-P(z))-d(P'(x)+P'(z))}{4d^3}\nonumber\\
+       &=-\frac14\int_0^1 t(1-t)P'''(tx+(1-t)z)\,dt .
+ \label{eq:kdiv}
+\end{align}
+In particular $k$ extends analytically and symmetrically through $(0,0)$.
+Differentiation and integration by parts using $t^2(1-t)^2$ give
+\begin{equation}\label{eq:epd}
+ (x-z)k_{xz}=2(k_x-k_z).
+\end{equation}
+
+The three corners $(A,0),(0,-C),(A,-C)$ lift to two points each on
+the sphere. All six are critical since $X'=Y'=0$ there. Thus the
+branch points are regular for $K$. In the branch chart the linear
+term of $K$ is $k_x(0,0)X''(0)(u^2-v^2)/2$, since
+$k_x(0,0)=k_z(0,0)$. This common derivative is nonzero.
+On $0<x<A$ the function $k_x(x,0)$ cannot vanish, for that would
+give another critical point. The same holds for $k_z(0,z)$ on
+$-C<z<0$. They therefore have the same strict sign.
+
+For clarity multiply both derivatives by the sign that makes them
+positive near zero, writing the results as $U,W$. In the variables
+$x,r=-z$, \eqref{eq:epd} becomes
+\[
+ \partial_r((x+r)^2 U)=2(x+r)W,\qquad
+ \partial_x((x+r)^2 W)=2(x+r)U .
+\]
+On every smaller rectangle $[0,A']\times[0,C']$ with $A'<A,C'<C$,
+a first zero in order of increasing $x+r$ is impossible. Indeed the
+display integrates from $r=0$ for $U$ and from $x=0$ for $W$,
+with strictly positive data for $x>0$ and $r>0$ respectively.
+The same integrals give $U(0,r),W(x,0)>0$ on the other axes.
+By continuity both are nonnegative on the closed rectangle.
+At $x=A$ the second integral gives $W(A,r)>0$ for $0<r<C$,
+then the first gives $U(A,r)>0$ for $0<r\le C$. Interchanging
+the variables gives the other edge as well. In particular $k_x,k_z$
+have the same strict sign in the interior and may lose strictness
+only at the two corners $(A,0),(0,-C)$.
+
+\begin{remark}\label{rem:ik11}
+The six critical points condition can hold outside the sufficient
+test \cite[(8.1)]{IK11} for the first conjugate locus. In the notation
+of \cite[\S3.1]{IK11} choose $b_1=1,b_2=-1$ and
+$\mathcal A(\lambda)=1+\epsilon\lambda+\epsilon^2\lambda^2$
+for small $\epsilon>0$. Then
+$P(\lambda)=4\lambda(1-\lambda^2)/\mathcal A(\lambda)^2$.
+The analytic separated functions arise by solving $X''=P'(X)/2$,
+$Y''=-P'(Y)/2$ from rest at zero. The simple roots at $0,\pm1$
+give finite travel times and even reflection at the turning points,
+and uniqueness gives $Y(v)=X(iv)$ near zero.
+Uniformly on $[-1,1]$, $P'''=-24+O(\epsilon)$ and
+$P^{(4)}=192\epsilon+O(\epsilon^2)$. Thus \eqref{eq:kdiv} gives
+$k>0$ and $k_x,k_z<0$, leaving exactly the six grid points critical,
+with the branch points regular by the linear term above.
+Yet $((\lambda+1)\mathcal A)'''=6\epsilon^2>0$,
+where the cited test requires a negative third derivative.
+\end{remark}
+
+\subsection{A weight depending on the direction}
+In the orthonormal frame along the coordinate directions let $Q$ have
+diagonal entries $z,x$. This endomorphism is smooth at the branch points.
+Indeed $x+z$ is analytic in $u^2-v^2$ and $u^2v^2$ by symmetry in
+$u^2,-v^2$. In the squared chart the traceless part is obtained by
+rotating the diagonal matrix with entries $-d/2,d/2$ through $\arg(u+iv)$.
+Its entries are constant multiples of $d/(u^2+v^2)$ times $u^2-v^2$
+or $2uv$. The scalar points of $Q$ are exactly the four branch points.
+
+If $p_u=d\dot u$ and $p_v=d\dot v$ are the covariant momenta, then
+$F=Q(V,V)=x-p_u^2=z+p_v^2$ on unit vectors. This is a first integral
+since the geodesic equations give $\dot p_u=X'(u)/(2d)$,
+$\dot p_v=-Y'(v)/(2d)$. Thus $z\le F\le x$.
+The construction of $Q$ and these equations hold for either sign
+of curvature. For $K>0$ and a fixed value $f$ of $F$ define
+\begin{equation}\label{eq:wdef}
+ w_f(x,z)=
+ \begin{cases}
+ -\displaystyle\int_0^1 t k_x(f+t(x-f),z)\,dt & f\ge 0,\\[8pt]
+ -\displaystyle\int_0^1 t k_z(x,f+t(z-f))\,dt & f\le 0 .
+ \end{cases}
+\end{equation}
+We claim that
+\begin{equation}\label{eq:weightpde}
+ (f-x)\partial_x w_f-2w_f=k_x,\qquad
+ (f-z)\partial_z w_f-2w_f=k_z.
+\end{equation}
+For the first formula in \eqref{eq:wdef}, the first equation follows
+by integrating the derivative of $t^2 k_x(f+t(x-f),z)$.
+For the second equation write $\xi=f+t(x-f)$ and use
+\[
+ 2k_x(\xi,z)-(f-z)k_{xz}(\xi,z)
+   =2k_z(\xi,z)+t(x-f)k_{xz}(\xi,z)
+\]
+from \eqref{eq:epd}. Multiplication by $t$ turns the right side into
+the derivative of $t^2k_z(\xi,z)$. The argument for $f\le 0$ interchanges
+the variables. At $f=0$ the two expressions agree since their difference
+is bounded and solves the homogeneous first equation, so its product
+with $x^2$ is constant in $x$ and vanishes. This proves continuity
+in $(f,x,z)$.
+
+By the sign propagation proved above, $w_F$ has one strict sign
+along each geodesic except possibly when its position is one of the
+finitely many points above $(A,0),(0,-C)$. The geodesic meets these
+points and the branch points only finitely many times on each compact
+time interval, by local injectivity. Thus $\int_0^{T_n} w_F y^2\,dt$
+has that strict sign and depends continuously on the launch angle.
+It remains to verify \eqref{eq:weight}. Along any geodesic,
+$-2 B'=d(\mathrm{tr}\,Q)(N)$ by polarization as in
+Lemma~\ref{lem:variation}, since $(\nabla_N Q)(N,N)=0$.
+For $V=(\cos\phi,\sin\phi)$ and $N=(-\sin\phi,\cos\phi)$
+in a positively oriented coordinate frame, $B=d\cos\phi\sin\phi$.
+In particular $B\,dx(V)=(F-x)dx(N)$ and $B\,dz(V)=(F-z)dz(N)$.
+The trace is $x+z$, so \eqref{eq:weightpde} gives
+\[
+ B w_F'+4B'w_F=k_x\,dx(N)+k_z\,dz(N)=K_N
+\]
+off the branch points. Lemma~\ref{lem:variation} proves all the
+conjugate locus assertions in Theorem~\ref{thm:six}.
+
+\subsection{First conjugate times without a sign assumption on curvature}
+\label{sec:turning}
+We now assume only the six critical points of Theorem~\ref{thm:arc}.
+The formulas for $Q,F,B$ still apply. We will only need the following
+local assertion about the first conjugate time, which need not be finite
+in every direction.
+
+\begin{proposition}\label{prop:turn}
+After interchanging the two coordinates if necessary, put
+$r(v)=-Y(v)$ and $C=\max r$. Then $r'>0$ on $(0,b/2)$ and
+$r''(b/2)<0$. Take a source $(u_0,v_0)$ with $0<r(v_0)<C$
+and $x_0=X(u_0)>0$ a regular value of $X$. Every critical point of
+the first conjugate time where it is finite is nondegenerate.
+Its local minima there can occur only in the two directions
+with $F=z_0=Y(v_0)$.
+\end{proposition}
+
+\begin{proof}
+The grid argument and the expansion at the branch point still apply,
+since the latter uses only the germs of the separated functions.
+The derivatives $K_u(u,0)$ and $K_v(0,v)$ cannot vanish on the open
+half-periods, by reflection symmetry and the count of critical points.
+Their signs are opposite at the origin in the sense of the first
+nonzero terms of their expansions. Interchange $X,-Y$ along with $u,v$
+if necessary to arrange
+\[
+ K_u(u,0)<0,\qquad K_v(0,v)>0
+ \quad(0<u<a/2,\ 0<v<b/2).
+\]
+
+\paragraph{One monotone coordinate.}
+Put $c=X''(0)>0$. On the second axis, \eqref{eq:confcurv} gives
+\[
+ K(0,v)=\frac{r'^2-r(r''+c)}{2r^3}.
+\]
+At any interior stationary point of $r$ we have $r'''<0$ by
+$K_v(0,v)>0$. Hence its first stationary point after zero, if interior,
+must be a strict nondegenerate maximum. A stationary inflection with
+$r'''<0$ would have $r'<0$ immediately before it. A later lower
+minimum, possibly at $b/2$, would give a smaller value of $K(0,v)$
+than at that maximum, by the displayed formula. Such a minimum would
+necessarily occur by compactness on the remaining interval. This proves
+$r'>0$ on $(0,b/2)$. If the maximum at $b/2$ had even order $2m>2$,
+the leading term of $K(0,v)-K(0,b/2)$ would come from
+$-r''(v)/(2C^2)$ and would be positive, again impossible.
+
+\paragraph{Both signs on the rectangle.}
+Write $S=-K_u$, $T=K_v$ temporarily and $d=X+r$. Direct differentiation
+of \eqref{eq:confcurv} gives
+\begin{equation}\label{eq:rawprop}
+ (d^2 S)_v=2d X' T,\qquad (d^2 T)_u=2d r' S.
+\end{equation}
+The sign of $S(u,b/2)$ is positive for $0<u<a/2$. Indeed, integrate
+the first equation up from $v=0$ for small $u>0$. The integral
+$\int_0^{b/2}d(u,v)T(u,v)\,dv$ is positive at $u=0$ and remains so by continuity,
+and $X'(u)>0$ there. The six critical points preclude any change
+of sign on this edge.
+
+For sufficiently small $u>0$ we have $S(u,v)>0$ on the entire closed
+$v$ interval. To see the uniformity, near the branch this follows
+from $S=-k_x X'$ and $k_x(0,0)<0$. Away from $v=0$ it follows by
+integrating \eqref{eq:rawprop} as above, since
+$\int_0^v d(0,s)T(0,s)\,ds$ is bounded below by a positive constant
+for $v$ bounded away from zero. If there were a first $u\in(0,a/2)$
+with a zero of $S$, the second equation would give $T(u,v)>0$ for
+$0<v<b/2$. Then $d^2S$ at this fixed $u$ is monotone in $v$,
+regardless of the sign of $X'(u)$, and is positive at both ends.
+This is impossible. Thus $S>0$ on $0<u<a/2$ for all $v$,
+and $T>0$ on $0<v<b/2$ for all $u$ by the second equation,
+periodicity and reflection.
+
+\paragraph{Weights.}
+Write $K=k(u,z)$ using $z=Y(v)$, retaining $u$ itself. This function
+is analytic up to $z=-C,0$ by the nondegenerate extrema and evenness.
+We have $k_z<0$ in the open $z$ interval and
+\[
+ (X-z)k_{uz}=2(k_u-X'k_z).
+\]
+For fixed $f=F$, the equations for a weight are now
+\begin{equation}\label{eq:rawweight}
+ (f-X)w_u-2X'w=k_u,\qquad (f-z)w_z-2w=k_z .
+\end{equation}
+They imply \eqref{eq:weight} just as before, using
+$B\,du(V)=(F-X)du(N)$.
+For $f\le0$ take
+\[
+ w=-\int_0^1 t\,k_z(u,f+t(z-f))\,dt .
+\]
+The same integration as in \eqref{eq:weightpde} proves both
+equations, including at $f=0$. The weight is continuous through
+branch points when $f=0$ and positive wherever $-C<z<0$.
+In particular it is positive near the chosen source. Thus wherever
+$T_1$ is finite and $f\le0$, \eqref{eq:sign} excludes stationarity
+unless $f=z_0$, in which case the minimum is nondegenerate by
+continuity of the positive factor in a neighborhood with $f<0$.
+
+Suppose $f>0$. Work in one period $0<u<a$ and a component $I$ of
+$\{X>f\}$. For a simple turning point $l$ at either end of $I$ put
+\begin{equation}\label{eq:anchor}
+ w(u,z)=\frac{\displaystyle\int_l^u (f-X(s))k_u(s,z)\,ds}{(X(u)-f)^2}.
+\end{equation}
+This is regular at $l$ since the numerator vanishes to second order.
+The first equation in \eqref{eq:rawweight} follows by differentiation.
+For the second, multiply by $(X-f)^2$ and differentiate in $u$.
+The two sides agree by the equation for $k_{uz}$ and both vanish at $l$.
+If $I$ lies on one side of $a/2$, the numerator is strictly of one
+sign on $I$, and its limit at the other endpoint is nonzero.
+If $I$ straddles $a/2$, it is symmetric. The integrand is positive
+on its left half and negative on its right half, with zero full
+integral by symmetry. Hence $w>0$ on $I$ for either choice of $l$
+and extends regularly at both ends.
+
+\paragraph{A single turn.}
+If $\partial_\theta F\ne0$ and $T_1$ is finite, then $B$ has exactly
+one zero in $(0,T_1)$. Indeed $B$ has opposite nonzero signs at
+the endpoints by \eqref{eq:wronskian} and
+$(B/y)'=-(\partial_\theta F)/(2y^2)$ inside.
+Since $B=p_u p_v$ and $p_v^2=f-z>0$, this zero is a simple
+$u$ turning point $l$. The trajectory stays in $I$ except for this
+turn, since any other contact with $X=f$ would be another zero of $B$.
+With the weight \eqref{eq:anchor} based at $l$, \eqref{eq:sign}
+therefore gives $\partial_\theta T_1\ne0$.
+
+Finally suppose $f=x_0$. The launch is a simple turn $l$, by regularity
+of the value, and $B'(0)\ne0$. By \eqref{eq:B} the first conjugate time
+is the next turn, at the other end of $I$ if finite. For a symmetric
+interval the positive weight above depends smoothly on nearby $f$ up
+to the two simple ends, by factoring out the double zeros there.
+The intervals stay symmetric by regularity of $x_0$.
+Thus \eqref{eq:sign} makes this a nondegenerate local maximum of $T_1$.
+Otherwise use \eqref{eq:anchor} up to but excluding the final turn.
+Since $y=B/B'(0)$, we have
+\[
+ Bwy^3=\frac{(f-z)^2}{B'(0)^3}
+ \int_l^u(f-X(s))k_u(s,z)\,ds .
+\]
+This is zero initially and has a nonzero limit at the final turn.
+Its derivative is $K_N y^3$ by the proof of Lemma~\ref{lem:variation}
+since $\partial_\theta F=0$. Thus \eqref{eq:angle} gives
+$\partial_\theta T_1\ne0$ even in this last case.
+\end{proof}
+
+\subsection{From four cusps to a single cut arc}
+We give details of the topological conclusion to avoid requiring
+a description of the intersections of the caustic. We use the
+elementary cut point facts recalled in \cite[\S2]{IK11} (with direct
+proofs in \cite[\S9.2, Lemmas~9.3--9.7]{HS}).
+The cut time $\ell(\theta)$ is continuous, is at most the first
+conjugate time $T(\theta)=T_1(\theta)$ (possibly infinite), and is equal to it if the
+cut point has only one minimizing geodesic from $p$.
+Write $h(\theta)=\gamma(\ell(\theta),\theta)$.
+
+Take any nonbranch source in positive curvature, or a generic source
+as in the preceding argument without a curvature sign.
+Each finite critical point of $T$ is nondegenerate, and only two
+directions are possible local minima, a single antipodal pair.
+We show that a direction with $\ell=T$ must be a minimum.
+Set that direction to $0$, put $s=T(0)$, and write
+$T(\theta)-s=c\theta^m+O(\theta^{m+1})$ with $m=1$ or $2$,
+$c\ne0$. In normal coordinates at $q=\gamma(s,0)$, put
+$Z(\theta)=\gamma(s,\theta)$, with the origin at $q$, and let
+$J=y'(s,0)\ne0$. Then $y(s,\theta)=-Jc\theta^m+O(\theta^{m+1})$.
+Since $Z_\theta=y(s,\theta)N(s,\theta)$,
+$Z=O(\theta^{m+1})$. Using coordinate components, we have
+\[
+ N(s,\eta)\cdot V(s,\theta)
+   = J(\theta-\eta)+O(\theta^2)
+ \qquad (|\eta|\le|\theta|).
+\]
+Indeed $\nabla_\theta V=y'N$ and $\nabla_\theta N=-y'V$,
+and the Christoffel symbols vanish at $q$. Integration yields
+\[
+ Z(\theta)\cdot V(s,\theta)
+  =-\frac{J^2c\theta^{m+2}}{(m+1)(m+2)}
+     +O(|\theta|^{m+3}).
+\]
+Choose a fixed small $\epsilon>0$ below the injectivity radius and
+less than $s$. Follow the geodesic of angle $\theta$ for $s-\epsilon$
+and join its endpoint to $q$ by the short minimizing segment.
+Taylor expansion of the distance from this endpoint about $Z(\theta)$
+in its second variable gives total length
+\[
+ s-Z(\theta)\cdot V(s,\theta)+O(|Z(\theta)|^2).
+\]
+Here the gradient at $Z(\theta)$ is $V(s,\theta)$, the metric differs
+from the Euclidean one by $O(|Z|^2)$, and the distance is smooth
+in a neighborhood of the pair at separation $\epsilon$.
+For $m=1$ one sign of $\theta$ shortens the path.
+For $m=2$ and $c<0$ either sign does. This proves the claim.
+
+The fibers of $h$ are finite. At any angle in such a fiber the time is
+the same distance from $p$. With that time fixed the endpoint curve
+is immersed at a nonconjugate direction. At a conjugate direction it
+has nonzero leading displacement of order $m+1$ by the expansion of
+$Z_\theta$ above. All points of a fiber are therefore isolated.
+Two distinct directions of one fiber form a Jordan curve with their
+minimizing paths, since no interior point of either path can have
+two minimizing paths. Consequently directions belonging to a different
+fiber cannot alternate with this pair on the direction circle. Indeed,
+paths starting on opposite sides of the Jordan curve would have to
+cross it to end at the same other cut point.
+
+Every open gap between consecutive directions of a nonsingleton
+fiber contains a minimizing conjugate direction. Otherwise take any
+direction inside the gap. Its fiber has at least two directions,
+all inside the gap by nonalternation. Choose two of them and consider
+the closed subinterval between them in the gap. Within this compact
+interval distinct directions with equal image have a positive lower
+bound on their separation. Otherwise they would converge along a
+subsequence to a common direction where the exponential is singular,
+by continuity of $\ell$ and the inverse function theorem. Thus a
+shortest pair exists in this subinterval. A direction strictly
+between the pair has its entire fiber strictly between them by
+nonalternation and minimality, contradicting shortest separation.
+
+There are only two possible minimizing conjugate directions. Hence every
+fiber has at most two elements, and each pair separates the two minima
+strictly. Pairs exist since only the minima can have singleton fibers.
+Both minima therefore exist and are singletons. Each closed arc between
+them maps continuously and bijectively onto the cut locus, proving
+the assertion by compactness.
+
+Finally, if $p$ is a branch point in Theorem~\ref{thm:six},
+$T$ is constant and all the
+geodesics arrive at one point $q$ at that time. The exponential in
+polar coordinates on the closed radius-$T$ disk descends to a map
+from a sphere by collapsing the boundary. It is a local diffeomorphism
+off the collapsed point, and is onto since every minimizing distance
+from $p$ is at most $T$. The fiber over $q$ is finite since its
+interior points are isolated and the last short segment on each ray
+has distance $T-t$ to $q$. Removing that fiber gives a connected
+proper local diffeomorphism onto a punctured sphere. It is a one-sheeted
+covering because the target is simply connected. The source must itself
+be simply connected, so the removed fiber is a singleton. Thus all
+points other than $q$ are reached uniquely before $T$ and the cut locus
+is $\{q\}$. This finishes Theorem~\ref{thm:six}.
+
+\subsection{The cut arc lies on a coordinate line}\label{sec:coordarc}
+Take $p$ represented by $(u_0,v_0)$ in the coordinates and with the
+regularity assumptions of Proposition~\ref{prop:turn}. These sources
+are dense since the nonconstant analytic $X$ has only finitely many
+critical values. The minimizing conjugate directions correspond to
+$F=z_0$, and $-Y$ is increasing on $(0,b/2)$. Choose the lift with
+$0<v_0<b$. We show that the arc lies on the image of $v=b-v_0$.
+
+\paragraph{An equal-time pair.}
+Use the increasing parameter $\tau$ with $dt/d\tau=X-Y$.
+The separated equations are
+\[
+ \frac{du}{d\tau}=p_u,\quad \frac{dv}{d\tau}=p_v,\qquad
+ p_u^2=X(u)-f,\quad p_v^2=f-Y(v),\qquad f=F.
+\]
+In particular $dp_v/d\tau=-Y'(v)/2$. Take $f>z_0$ close to $z_0$,
+still negative, and launch the two geodesics with the same
+$p_u(0)=\sqrt{x_0-f}$ and opposite $p_v(0)=\pm\sqrt{f-z_0}$.
+Their $u$ motions agree. The $v$ motion oscillates between the two
+simple roots of $Y(v)=f$ in $(0,b)$, symmetric about $b/2$.
+A half period maps $(v,p_v)$ to $(b-v,-p_v)$ by that symmetry and
+uniqueness of the flow. Since $Y$ along this motion has the half
+period as a period, its integral over a half period is independent
+of phase. The two geodesics therefore reach the same point on
+$v=b-v_0$ at the same arclength time.
+
+As $f\downarrow z_0$, the half period tends to the travel time in
+$\tau$ from one turning point to the other at $f=z_0$. This follows
+by starting at a turning point and using transversality of the next
+zero of $p_v$. Along the limiting geodesic $B=p_u p_v$ vanishes
+simply at the two ends and nowhere between, since $p_u$ stays
+positive. Thus by \eqref{eq:B} the limiting arclength time $s$ is
+the first conjugate time. Its endpoint $q$ is a cut endpoint with
+a unique minimizing geodesic by the preceding argument.
+
+\paragraph{Why the two geodesics minimize.}
+Use normal coordinates $(h,j)$ at $q$ along $V,N$ at arrival and
+center the initial angle at the limiting direction. Locally solve
+for time $t=t(h,\theta)$ since $\partial_t h=1$ at $(s,0)$,
+and write the transverse coordinate as $j=j(h,\theta)$. At fixed $h$,
+the Jacobian of the exponential in polar coordinates and Gauss's
+lemma give
+\[
+ \partial_\theta j=\mu\,y(t(h,\theta),\theta),\qquad
+ \partial_\theta t=\alpha\,\partial_\theta j,\qquad
+ \alpha=\langle V,\partial_j\rangle_g ,
+\]
+where $\mu$ is smooth and positive. Indeed the area determinant
+of $(V,yN)$ is $y$, and the velocity component of
+$\partial_\theta\gamma$ at fixed time vanishes.
+At $(h,\theta)=(0,0)$ we have $\partial_\theta t=0$ and
+$\partial_\theta\alpha=y'(s,0)=J<0$.
+
+Write $T_1(\theta)=s+c\theta^2+O(\theta^3)$ with $c>0$.
+Since $y(s,\theta)=-Jc\theta^2+O(\theta^3)$, integration of
+$\partial_\theta\gamma(s,\theta)$ gives
+$\gamma(s,\theta)=O(\theta^3)$ in these coordinates. Hence
+$t(0,\theta)=s+O(\theta^3)$ and
+$\partial_\theta j(0,\theta)=-\mu(0,0)Jc\theta^2+O(\theta^3)$.
+Shrink the chart so $\partial_\theta^3j>0$ and
+$\partial_\theta\alpha<0$ throughout.
+
+For the pair constructed above let $\theta_1<\theta_2$ be its
+angles in this chart at their common $h$. Equality of both $j$ and
+$t$ gives
+\[
+ \int_{\theta_1}^{\theta_2}\partial_\theta j\,d\theta
+ =\int_{\theta_1}^{\theta_2}\alpha\,\partial_\theta j\,d\theta=0 .
+\]
+Thus $\partial_\theta j$ changes sign at least twice between them.
+Indeed one sign change at $\theta_*$ would make
+$(\alpha-\alpha(\theta_*))\partial_\theta j$ have one sign.
+Strict convexity gives exactly two zeros and strict negativity between
+them. The only other possible preimage of the common endpoint in
+the chart lies between those zeros, by strict monotonicity on each
+of the three intervals. There $y<0$, so the geodesic has already
+passed a conjugate point and cannot minimize. Every minimizer of
+a sufficiently nearby endpoint lies in this chart by compactness
+of the direction circle, continuity of distance, and uniqueness at
+$q$. Hence one member of the pair minimizes, and the equal lengths
+show that both do.
+
+\paragraph{Continuation and exceptional sources.}
+The interior of the cut arc is a connected regular analytic curve.
+Indeed at each of its points the two minimizers are nonconjugate.
+The exponential thus gives two local analytic inverse branches.
+All nearby minimizers belong to them by compactness. Equality of
+their lengths defines the cut arc locally with nonzero differential
+since their terminal velocities differ. The pairs above supply
+a nonconstant connected subset of this arc on $v=b-v_0$.
+It is nonconstant since each fiber has just two directions in the
+interior. The image of $v=b-v_0$ is a closed embedded analytic circle
+avoiding the branch points. The identity theorem in local charts
+therefore places the full open arc on this circle, and closure
+includes its two endpoints.
+
+For arbitrary $p$ take limits of such starting points using convergent
+lifts. The cut loci converge in Hausdorff distance by joint continuity
+of the cut time on the unit tangent bundle and compactness of each
+direction circle. To see this continuity, a subsequential limit
+$t_\infty$ of cut times cannot exceed the limiting cut time $\ell_0$,
+since minimality persists in the limit. A strictly smaller positive
+limit $t_\infty<\ell_0$ is impossible: pick an intermediate time
+$t_*\in(t_\infty,\ell_0)$. Because the limiting segment of length $t_*$
+is uniquely minimizing and nonconjugate, it stays minimizing under
+small perturbations of the initial data, by the local inverse of
+$(p,\xi)\mapsto(p,\exp_p\xi)$ and compactness of minimizing segments,
+forcing the perturbed cut times to remain at least $t_*$.
+The injectivity radius bounds the cut times away from zero.
+Thus the cut locus is contained in the limiting coordinate line.
+This line is an embedded circle or, when it contains branch points,
+the image of a circle modulo reflection, a closed interval.
+The cut locus is compact and connected as a continuous image of the
+direction circle. It cannot fill an embedded circle since its complement
+is connected by the radial minimizing segments, whereas a circle
+separates the sphere. Thus it is a closed subarc or a point.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{BST} G. Bor, M. Spivakovsky and S. Tabachnikov,
+Cusps of caustics by reflection in ellipses,
+\emph{J. Lond. Math. Soc.} \textbf{110} (2024), e70033,
+\href{https://doi.org/10.1112/jlms.70033}{doi:10.1112/jlms.70033}
+
+\bibitem{HS} I. Holopainen and T. Sahlsten,
+\emph{Riemannian Geometry},
+lecture notes, University of Helsinki (2023),
+\linebreak[2]\url{https://www.mv.helsinki.fi/home/iholopai/RiemannGeo.pdf}
+
+\bibitem{IK} J.-i. Itoh and K. Kiyohara,
+The cut loci and the conjugate loci on ellipsoids,
+\emph{Manuscripta Math.} \textbf{114} (2004), 247--264,
+\href{https://doi.org/10.1007/s00229-004-0455-z}{doi:10.1007/s00229-004-0455-z}
+
+\bibitem{IK11} J.-i. Itoh and K. Kiyohara,
+Cut loci and conjugate loci on Liouville surfaces,
+\emph{Manuscripta Math.} \textbf{136} (2011), 115--141,
+\href{https://doi.org/10.1007/s00229-011-0433-1}{doi:10.1007/s00229-011-0433-1}
+
+\bibitem{IK19} J.-i. Itoh and K. Kiyohara,
+The structure of the conjugate locus of a general point on ellipsoids and certain Liouville manifolds,
+preprint (2019),
+\href{https://arxiv.org/abs/1901.06123}{arXiv:1901.06123}
+
+\bibitem{Kang26} S. Kang,
+Cusps of caustics by reflection characterize ellipses,
+Zenodo (December 27, 2026),
+\href{https://doi.org/10.5281/zenodo.25689067}{doi:10.5281/zenodo.25689067}
+
+\bibitem{Sinclair} R. Sinclair,
+On the last geometric statement of Jacobi,
+\emph{Experiment. Math.} \textbf{12} (2003), 477--485,
+\href{https://doi.org/10.1080/10586458.2003.10504515}{doi:10.1080/10586458.2003.10504515}
+
+\bibitem{ST} R. Sinclair and M. Tanaka,
+Jacobi's last geometric statement extends to a wider class of Liouville surfaces,
+\emph{Math. Comp.} \textbf{75} (2006), 1779--1808,
+\href{https://doi.org/10.1090/S0025-5718-06-01924-7}{doi:10.1090/S0025-5718-06-01924-7}
+
+\bibitem{Uskova} A. Uskova,
+On the first caustic of elliptical billiards,
+preprint (2026),
+\href{https://arxiv.org/abs/2606.04132}{arXiv:2606.04132}
+\end{thebibliography}
+
+\end{document}
