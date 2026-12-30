@@ -1,0 +1,17 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "CausticsLiouville.thm_sinclair",
+    "CausticsLiouville.thm_six",
+    "CausticsLiouville.prop_turn",
+    "CausticsLiouville.thm_arc"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
